@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --list-sdks)",
+      "Bash(dotnet --info)",
+      "Bash(dotnet build *)",
+      "PowerShell(Get-Process -Id 88792 -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-NetTCPConnection -OwningProcess 88792 -ErrorAction SilentlyContinue)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri 'http://localhost:5000/api/events/1' -TimeoutSec 3 -UseBasicParsing; Write-Output \"STATUS: $\\($r.StatusCode\\)\"; Write-Output $r.Content } catch { Write-Output \"NO_RESPONSE: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(& 'c:\\\\Users\\\\GoelT\\\\TicketingApi\\\\tests.ps1')",
+      "PowerShell(Get-Process -Name TicketingApi -ErrorAction SilentlyContinue)",
+      "Bash(ASPNETCORE_URLS=http://localhost:5000 ASPNETCORE_ENVIRONMENT=Development dotnet run --no-build)",
+      "PowerShell($r = Invoke-WebRequest -Uri 'http://localhost:5000/api/events/999' -UseBasicParsing -SkipHttpErrorCheck; Write-Host \"STATUS: $\\($r.StatusCode\\)\"; Write-Host \"CONTENT-TYPE: $\\($r.Headers['Content-Type']\\)\"; Write-Host \"BODY:\"; Write-Host $r.Content)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5000/api/events/1)",
+      "PowerShell(Stop-Process -Force)",
+      "Bash(ASPNETCORE_URLS=http://localhost:5000 ASPNETCORE_ENVIRONMENT=Development dotnet run)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5000/swagger/v1/swagger.json)",
+      "PowerShell(Start-Process 'http://localhost:5000/swagger')"
+    ]
+  }
+}

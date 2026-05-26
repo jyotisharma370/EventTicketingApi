@@ -1,0 +1,31 @@
+@host = http://localhost:5000
+
+### Get event details (counts)
+GET {{host}}/api/events/1
+
+### Reserve a ticket
+POST {{host}}/api/events/1/reserve
+Content-Type: application/json
+
+{
+  "holderName": "Alice"
+}
+
+### Purchase a ticket (replace 1 with the ticket id returned by reserve)
+POST {{host}}/api/tickets/1/purchase
+Content-Type: application/json
+
+{
+  "holderName": "Alice"
+}
+
+### Validation failure: missing holderName
+POST {{host}}/api/events/1/reserve
+Content-Type: application/json
+
+{
+  "holderName": ""
+}
+
+### Not found
+GET {{host}}/api/events/999
